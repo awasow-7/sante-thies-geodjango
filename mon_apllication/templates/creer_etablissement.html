@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+{% block title %}Créer un établissement{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h1>Créer un établissement</h1>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% bootstrap_form form %}
+            <button type="submit" class="btn btn-dark">Créer</button>
+            <a href="{% url 'etablissement_list' %}" class="btn btn-outline-secondary">Annuler</a>
+        </form>
+    </div>
+{% endblock %}
