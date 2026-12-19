@@ -24,7 +24,7 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('nom', models.CharField(max_length=180)),
-                ('categorie', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to='mon_apllication.categorie')),
+                ('categorie', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to='mon_application.categorie')),
             ],
         ),
     ]

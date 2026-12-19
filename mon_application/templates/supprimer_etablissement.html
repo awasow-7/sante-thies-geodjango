@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Supprimer {{ etablissement.nom }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Supprimer un établissement</h1>
+    <p>Voulez-vous vraiment supprimer <strong>{{ etablissement.nom }}</strong>
+       ({{ etablissement.categorie.nom }}{% if etablissement.commune %}, {{ etablissement.commune.nom }}{% endif %}) ?
+       Cette action est définitive.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+        <a href="{% url 'detail_etablissement' etablissement.id %}" class="btn btn-outline-secondary">Annuler</a>
+    </form>
+</div>
+{% endblock %}

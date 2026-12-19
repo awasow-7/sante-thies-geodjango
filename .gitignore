@@ -1,46 +1,17 @@
+# Environnement et secrets
+.venv/
+venv/
+.env
+
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-build/
-dist/
-*.egg-info/
-*.egg
 
-# Virtual environment
-.venv/
-venv/
-env/
-ENV/
-
-# Django
-*.log
+# Base locale inutilisée et fichiers lourds
 db.sqlite3
-db.sqlite3-journal
-local_settings.py
-media/
+*.exe
 
-# Environment variables / secrets
-.env
-.env.*
-!.env.example
-
-# IDE / Editors
+# Éditeur / système
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
-
-# OS
-.DS_Store
 Thumbs.db
-Desktop.ini
-
-# Tools / misc
-.coverage
-htmlcov/
-.pytest_cache/
-*.exe

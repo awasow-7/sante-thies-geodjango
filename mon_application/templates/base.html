@@ -1,5 +1,6 @@
 {% load static %}
 {% load django_bootstrap5 %}
+{% load leaflet_tags %}
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -7,8 +8,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% bootstrap_css %}
+    {% leaflet_css plugins="ALL" %} <!-- styles de django-leaflet et de ses plugins -->
+    {% leaflet_js plugins="ALL" %} <!-- scripts de django-leaflet et de ses plugins -->
     <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
     <title>{% block title %}App sante thies{% endblock %}</title>
+    {% block head %}{% endblock %}
 </head>
 <body>
     {% if messages %}
@@ -26,5 +30,7 @@
     {% endblock %}
 
     {% bootstrap_javascript %}
+    {% block scripts %}
+    {% endblock %}
 </body>
 </html>

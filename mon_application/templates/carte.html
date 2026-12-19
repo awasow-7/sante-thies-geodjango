@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load leaflet_tags %}
+
+{% block title %}Carte des établissements{% endblock %}
+
+{% block head %}
+<link href="{% static 'css/map.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="carte-barre">
+    <strong>Santé · Thiès</strong>
+    <a href="{% url 'etablissement_list' %}">Liste</a>
+    <a href="{% url 'creer_etablissement' %}">+ Créer</a>
+    <label>Catégorie
+        <select id="filtre-categorie"><option value="">Toutes</option></select>
+    </label>
+    <label>Commune
+        <select id="filtre-commune"><option value="">Toutes</option></select>
+    </label>
+    <span id="compteur"></span>
+</div>
+
+{{ points|json_script:"etablissements" }}
+{{ communes|json_script:"communes" }}
+{{ categories|json_script:"categories" }}
+{{ noms_communes|json_script:"noms-communes" }}
+{{ totaux|json_script:"totaux" }}
+{{ url_detail|json_script:"url-detail" }}
+
+{% leaflet_map "map" %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/map.js' %}" defer></script>
+{% endblock %}

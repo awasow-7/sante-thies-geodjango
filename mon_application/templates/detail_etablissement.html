@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load leaflet_tags %}
+
+{% block title %}{{ etablissement.nom }}{% endblock %}
+
+{% block head %}
+<style>#mini-carte, .leaflet-container-default { height: 320px; border-radius: 10px; }</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>{{ etablissement.nom }}</h1>
+    <p><strong>Catégorie :</strong> {{ etablissement.categorie.nom }}</p>
+    {% if etablissement.commune %}<p><strong>Commune :</strong> {{ etablissement.commune.nom }}</p>{% endif %}
+    {% if point %}
+        <p><strong>Coordonnées :</strong> {{ point.lat|floatformat:5 }}, {{ point.lon|floatformat:5 }}</p>
+        {% leaflet_map "mini-carte" %}
+        {{ point|json_script:"donnees-point" }}
+    {% else %}
+        <p class="text-muted">Pas de position enregistrée.</p>
+    {% endif %}
+    <p class="mt-3">
+        <a href="{% url 'etablissement_list' %}">&larr; Liste</a> &nbsp;|&nbsp;
+        <a href="{% url 'carte' %}">Voir la carte</a>
+        {% if etablissement.ajoute %}
+            &nbsp;|&nbsp;<a href="{% url 'supprimer_etablissement' etablissement.id %}" class="text-danger">Supprimer</a>
+        {% endif %}
+    </p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if point %}
+<script>
+    window.addEventListener("map:init", function (e) {
+        var map = e.detail.map;
+        var p = JSON.parse(document.getElementById("donnees-point").textContent);
+        map.setView([p.lat, p.lon], 15);
+        L.marker([p.lat, p.lon]).addTo(map);
+    });
+</script>
+{% endif %}
+{% endblock %}

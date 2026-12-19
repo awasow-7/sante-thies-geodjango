@@ -1,9 +1,9 @@
-from mon_apllication.models import Etablissement,Categorie
+from mon_application.models import Etablissement,Categorie
 import json 
 
 def run():
     # Charger les données depuis le fichier JSON
-    with open('mon_apllication/scripts/etablissements_sante_region_thies.json', 'r', encoding='utf-8') as file:
+    with open('mon_application/scripts/etablissements_sante_region_thies.json', 'r', encoding='utf-8') as file:
         data = json.load(file)
 
     # Parcourir les données et créer les instances d'Etablissement

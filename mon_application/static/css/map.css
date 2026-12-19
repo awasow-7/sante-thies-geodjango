@@ -1,0 +1,19 @@
+#map, .leaflet-container-default {
+    height: calc(100vh - 56px);
+    width: 100%;
+}
+.carte-barre {
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+    padding: 12px 20px; background: #123B52; color: white; min-height: 56px;
+}
+.carte-barre a { color: white; text-decoration: none; font-weight: 600; }
+.carte-barre select { padding: 5px 10px; border-radius: 6px; border: 0; margin-left: 6px; }
+#compteur { margin-left: auto; font-weight: 600; }
+.legende {
+    background: white; padding: 10px 12px; border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .25); line-height: 1.6; font-size: 13px;
+}
+.legende i {
+    display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+    margin-right: 6px; vertical-align: middle;
+}
